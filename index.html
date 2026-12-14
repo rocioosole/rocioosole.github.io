@@ -89,9 +89,22 @@
                 <a href="#proyectos" data-i18n="cta_projects" class="px-5 py-2.5 rounded-xl bg-[#7c1d32] hover:bg-[#611526] text-white text-sm font-semibold shadow-sm transition">
                     Ver proyectos
                 </a>
-                <a href="./CV_Rocio_Sole.pdf" download="CV_Rocio_Sole.pdf" data-i18n="cta_cv" class="btn-secondary px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-sm font-semibold transition inline-flex items-center gap-2">
-                    Descargar CV (PDF)
-                </a>
+                <div class="relative inline-block" id="cv-dropdown-wrap">
+                    <button type="button" onclick="toggleCvMenu()" class="btn-secondary px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-sm font-semibold transition inline-flex items-center gap-2">
+                        <span data-i18n="cta_cv">Descargar CV (PDF)</span>
+                        <svg class="w-4 h-4 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div id="cv-menu" class="hidden absolute left-0 mt-2 w-52 rounded-xl bg-white card-surface border border-slate-200 shadow-lg py-1.5 z-30">
+                        <a href="./CV_Rocio_Sole_ES.pdf" download="CV_Rocio_Sole_ES.pdf" onclick="closeCvMenu()" class="flex items-center justify-between px-4 py-2 text-sm text-slate-700 text-heading hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <span data-i18n="cv_es">Español (PDF)</span>
+                            <span class="text-xs text-slate-400">ES</span>
+                        </a>
+                        <a href="./CV_Rocio_Sole_EN.pdf" download="CV_Rocio_Sole_EN.pdf" onclick="closeCvMenu()" class="flex items-center justify-between px-4 py-2 text-sm text-slate-700 text-heading hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <span data-i18n="cv_en">English (PDF)</span>
+                            <span class="text-xs text-slate-400">EN</span>
+                        </a>
+                    </div>
+                </div>
                 <a href="#contacto" data-i18n="cta_contact" class="btn-secondary px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-sm font-semibold transition">
                     Contactarme
                 </a>
@@ -289,6 +302,8 @@
                 hero_bio: 'Estudiante de cuarto año de Ingeniería en Software con experiencia en soporte técnico, desarrollo frontend y automatización con Python. Desarrollé funcionalidades de un sistema interno de remitos IT y proyectos propios con testing automatizado e integración continua (CI). Soy organizada, responsable y con fuertes habilidades de trabajo en equipo y liderazgo.',
                 cta_projects: 'Ver proyectos',
                 cta_cv: 'Descargar CV (PDF)',
+                cv_es: 'CV en Español (PDF)',
+                cv_en: 'CV in English (PDF)',
                 cta_contact: 'Contactarme',
                 projects_title: 'Proyectos Destacados',
                 projects_sub: 'Código real, demos en vivo y testing automatizado',
@@ -338,6 +353,8 @@
                 hero_bio: 'Fourth-year Software Engineering student with experience in IT support, frontend development, and Python automation. I built features for an internal IT delivery-note system as well as personal projects with automated testing and continuous integration (CI). Organized, reliable, and experienced in teamwork and leadership.',
                 cta_projects: 'View projects',
                 cta_cv: 'Download CV (PDF)',
+                cv_es: 'Resume in Spanish (PDF)',
+                cv_en: 'Resume in English (PDF)',
                 cta_contact: 'Get in touch',
                 projects_title: 'Featured Projects',
                 projects_sub: 'Real code, live demos, and automated testing',
@@ -403,6 +420,19 @@
             localStorage.setItem('portfolio_lang', next);
             applyLanguage(next);
         }
+
+        function toggleCvMenu() {
+            document.getElementById('cv-menu').classList.toggle('hidden');
+        }
+
+        function closeCvMenu() {
+            document.getElementById('cv-menu').classList.add('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrap = document.getElementById('cv-dropdown-wrap');
+            if (wrap && !wrap.contains(e.target)) closeCvMenu();
+        });
 
         function aplicarDark(isDark) {
             document.documentElement.classList.toggle('dark', isDark);
