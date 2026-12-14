@@ -39,13 +39,16 @@
             </a>
 
             <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 text-body">
-                <a href="#proyectos" class="hover:text-[#7c1d32] transition">Proyectos</a>
-                <a href="#experiencia" class="hover:text-[#7c1d32] transition">Experiencia</a>
-                <a href="#stack" class="hover:text-[#7c1d32] transition">Stack</a>
-                <a href="#contacto" class="hover:text-[#7c1d32] transition">Contacto</a>
+                <a href="#proyectos" data-i18n="nav_projects" class="hover:text-[#7c1d32] transition">Proyectos</a>
+                <a href="#experiencia" data-i18n="nav_experience" class="hover:text-[#7c1d32] transition">Experiencia</a>
+                <a href="#stack" data-i18n="nav_stack" class="hover:text-[#7c1d32] transition">Stack</a>
+                <a href="#contacto" data-i18n="nav_contact" class="hover:text-[#7c1d32] transition">Contacto</a>
             </nav>
 
             <div class="flex items-center gap-2">
+                <button onclick="toggleLang()" id="btn-lang" class="btn-secondary px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:bg-slate-100 transition" title="Switch language">
+                    EN
+                </button>
                 <button onclick="toggleDarkMode()" id="btn-theme" class="btn-secondary px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:bg-slate-100 transition" title="Cambiar tema">
                     <span id="theme-icon">🌙</span>
                 </button>
@@ -71,22 +74,22 @@
         <section id="inicio" class="py-16 sm:py-24">
             <div class="bordo-badge inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 text-[#7c1d32] text-xs font-semibold mb-6">
                 <span class="w-2 h-2 rounded-full bg-[#7c1d32] animate-pulse"></span>
-                Ingeniería en Software · Córdoba, Argentina
+                <span data-i18n="hero_badge">Ingeniería en Software · Córdoba, Argentina</span>
             </div>
 
-            <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 text-heading tracking-tight leading-tight">
+            <h1 data-i18n-html="hero_title" class="text-4xl sm:text-5xl font-extrabold text-slate-900 text-heading tracking-tight leading-tight">
                 Hola, soy <span class="text-[#7c1d32] bordo-accent-text">Rocio Solé</span>.
             </h1>
 
-            <p class="mt-5 text-base sm:text-lg text-slate-600 text-body max-w-2xl leading-relaxed">
+            <p data-i18n="hero_bio" class="mt-5 text-base sm:text-lg text-slate-600 text-body max-w-2xl leading-relaxed">
                 Estudiante de cuarto año de Ingeniería en Software con experiencia en soporte técnico, desarrollo frontend y automatización con Python. Desarrollé funcionalidades de un sistema interno de remitos IT y proyectos propios con testing automatizado e integración continua (CI). Soy organizada, responsable y con fuertes habilidades de trabajo en equipo y liderazgo.
             </p>
 
             <div class="mt-8 flex flex-wrap items-center gap-3">
-                <a href="#proyectos" class="px-5 py-2.5 rounded-xl bg-[#7c1d32] hover:bg-[#611526] text-white text-sm font-semibold shadow-sm transition">
+                <a href="#proyectos" data-i18n="cta_projects" class="px-5 py-2.5 rounded-xl bg-[#7c1d32] hover:bg-[#611526] text-white text-sm font-semibold shadow-sm transition">
                     Ver proyectos
                 </a>
-                <a href="#contacto" class="btn-secondary px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-sm font-semibold transition">
+                <a href="#contacto" data-i18n="cta_contact" class="btn-secondary px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-sm font-semibold transition">
                     Contactarme
                 </a>
             </div>
@@ -96,8 +99,8 @@
         <section id="proyectos" class="py-12 border-t border-slate-200 border-subtle">
             <div class="flex items-end justify-between mb-8">
                 <div>
-                    <h2 class="text-2xl font-bold text-slate-900 text-heading">Proyectos Destacados</h2>
-                    <p class="text-sm text-slate-500 text-body mt-1">Código real, demos en vivo y testing automatizado</p>
+                    <h2 data-i18n="projects_title" class="text-2xl font-bold text-slate-900 text-heading">Proyectos Destacados</h2>
+                    <p data-i18n="projects_sub" class="text-sm text-slate-500 text-body mt-1">Código real, demos en vivo y testing automatizado</p>
                 </div>
             </div>
 
@@ -110,7 +113,7 @@
                             <span class="font-mono-code text-[11px] text-slate-400">21 tests passing</span>
                         </div>
                         <h3 class="text-lg font-bold text-slate-900 text-heading">Slack Agenda Bot</h3>
-                        <p class="mt-2 text-sm text-slate-600 text-body leading-relaxed">
+                        <p data-i18n-html="p1_desc" class="mt-2 text-sm text-slate-600 text-body leading-relaxed">
                             Bot de Slack en Socket Mode para gestionar entregas de la facultad (<code class="font-mono-code text-xs">/recordatorio</code>, <code class="font-mono-code text-xs">/entregas</code>, <code class="font-mono-code text-xs">/completar</code>) con persistencia en SQLite, avisos automáticos 24 h antes por DM y CI en GitHub Actions.
                         </p>
                         <div class="mt-4 flex flex-wrap gap-1.5">
@@ -122,7 +125,7 @@
                         </div>
                     </div>
                     <div class="mt-6 pt-4 border-t border-slate-100 border-subtle flex items-center gap-4 text-xs font-semibold">
-                        <a href="https://github.com/rocioosole/Slack-agenda-bot" target="_blank" rel="noopener noreferrer" class="text-[#7c1d32] bordo-accent-text hover:underline">Ver repositorio →</a>
+                        <a href="https://github.com/rocioosole/Slack-agenda-bot" target="_blank" rel="noopener noreferrer" data-i18n="p1_link" class="text-[#7c1d32] bordo-accent-text hover:underline">Ver repositorio →</a>
                     </div>
                 </article>
 
@@ -133,8 +136,8 @@
                             <span class="bordo-badge text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-[#7c1d32]">Web App</span>
                             <span class="font-mono-code text-[11px] text-slate-400">GitHub Pages</span>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900 text-heading">Plan de Estudios &amp; Simulador</h3>
-                        <p class="mt-2 text-sm text-slate-600 text-body leading-relaxed">
+                        <h3 data-i18n="p2_title" class="text-lg font-bold text-slate-900 text-heading">Plan de Estudios &amp; Simulador</h3>
+                        <p data-i18n="p2_desc" class="mt-2 text-sm text-slate-600 text-body leading-relaxed">
                             Aplicación web interactiva para gestionar cualquier carrera universitaria con personalización libre de colores, modo oscuro, gráficos dinámicos, exportación real a Excel (.xlsx) y simulador del bot de Slack.
                         </p>
                         <div class="mt-4 flex flex-wrap gap-1.5">
@@ -146,8 +149,8 @@
                         </div>
                     </div>
                     <div class="mt-6 pt-4 border-t border-slate-100 border-subtle flex items-center gap-4 text-xs font-semibold">
-                        <a href="https://rocioosole.github.io/Plan-de-estudio-web/" target="_blank" rel="noopener noreferrer" class="text-[#7c1d32] bordo-accent-text hover:underline">Abrir demo →</a>
-                        <a href="https://github.com/rocioosole/Plan-de-estudio-web" target="_blank" rel="noopener noreferrer" class="text-slate-500 text-body hover:underline">Código</a>
+                        <a href="https://rocioosole.github.io/Plan-de-estudio-web/" target="_blank" rel="noopener noreferrer" data-i18n="p2_demo" class="text-[#7c1d32] bordo-accent-text hover:underline">Abrir demo →</a>
+                        <a href="https://github.com/rocioosole/Plan-de-estudio-web" target="_blank" rel="noopener noreferrer" data-i18n="p2_code" class="text-slate-500 text-body hover:underline">Código</a>
                     </div>
                 </article>
 
@@ -155,11 +158,11 @@
                 <article class="card-surface bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between hover:border-[#7c1d32] transition">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">En desarrollo</span>
+                            <span data-i18n="p3_badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">En desarrollo</span>
                             <span class="font-mono-code text-[11px] text-slate-400">Full-Stack</span>
                         </div>
                         <h3 class="text-lg font-bold text-slate-900 text-heading">Pasantix</h3>
-                        <p class="mt-2 text-sm text-slate-600 text-body leading-relaxed">
+                        <p data-i18n="p3_desc" class="mt-2 text-sm text-slate-600 text-body leading-relaxed">
                             Plataforma web que conecta estudiantes universitarios con empresas para gestionar pasantías: perfiles con carga de CV en PDF, postulaciones en tiempo real, mensajería interna y suscripciones con Mercado Pago.
                         </p>
                         <div class="mt-4 flex flex-wrap gap-1.5">
@@ -171,7 +174,7 @@
                         </div>
                     </div>
                     <div class="mt-6 pt-4 border-t border-slate-100 border-subtle flex items-center gap-4 text-xs font-medium text-slate-400">
-                        <span>Proyecto colaborativo en curso</span>
+                        <span data-i18n="p3_footer">Proyecto colaborativo en curso</span>
                     </div>
                 </article>
             </div>
@@ -179,40 +182,40 @@
 
         <!-- Experiencia y Formación -->
         <section id="experiencia" class="py-12 border-t border-slate-200 border-subtle">
-            <h2 class="text-2xl font-bold text-slate-900 text-heading mb-8">Experiencia &amp; Formación</h2>
+            <h2 data-i18n="exp_title" class="text-2xl font-bold text-slate-900 text-heading mb-8">Experiencia &amp; Formación</h2>
 
             <div class="space-y-6">
                 <div class="card-surface bg-white rounded-2xl border border-slate-200 p-6">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h3 class="font-bold text-slate-900 text-heading">Pasante de Soporte Técnico y Desarrollo Frontend — Universidad Siglo 21</h3>
-                        <span class="bordo-badge text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-[#7c1d32]">Actualidad</span>
+                        <h3 data-i18n="exp1_role" class="font-bold text-slate-900 text-heading">Pasante de Soporte Técnico y Desarrollo Frontend — Universidad Siglo 21</h3>
+                        <span data-i18n="exp1_badge" class="bordo-badge text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-[#7c1d32]">Actualidad</span>
                     </div>
                     <ul class="mt-3 space-y-2 text-sm text-slate-600 text-body list-disc list-inside">
-                        <li>Diagnóstico y resolución de incidencias IT para usuarios de la institución.</li>
-                        <li>Desarrollo frontend en <strong>AppNotas (Sistema de Remitos IT)</strong> con HTML5, CSS3, JavaScript (ES Modules) y Tauri 2: plantilla institucional PDF con QR, editor versionado de plantillas, filtros avanzados, sincronización GLPI, accesibilidad ARIA y 173 tests automatizados en Node.js.</li>
+                        <li data-i18n="exp1_b1">Diagnóstico y resolución de incidencias IT para usuarios de la institución.</li>
+                        <li data-i18n-html="exp1_b2">Desarrollo frontend en <strong>AppNotas (Sistema de Remitos IT)</strong> con HTML5, CSS3, JavaScript (ES Modules) y Tauri 2: plantilla institucional PDF con QR, editor versionado de plantillas, filtros avanzados, sincronización GLPI, accesibilidad ARIA y 173 tests automatizados en Node.js.</li>
                     </ul>
                 </div>
 
                 <div class="card-surface bg-white rounded-2xl border border-slate-200 p-6">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h3 class="font-bold text-slate-900 text-heading">Asistente de Planificación y Desarrollo — Turismo Internacional</h3>
-                        <span class="text-xs font-medium text-slate-500 text-body">Sep 2024 – Dic 2024</span>
+                        <h3 data-i18n="exp2_role" class="font-bold text-slate-900 text-heading">Asistente de Planificación y Desarrollo — Turismo Internacional</h3>
+                        <span data-i18n="exp2_date" class="text-xs font-medium text-slate-500 text-body">Sep 2024 – Dic 2024</span>
                     </div>
-                    <p class="mt-2 text-sm text-slate-600 text-body">
+                    <p data-i18n="exp2_desc" class="mt-2 text-sm text-slate-600 text-body">
                         Planificación de feria institucional y colaboración en el diseño y desarrollo del sitio web de ventas para programas Work &amp; Travel, Training e Internships.
                     </p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div class="card-surface bg-white rounded-2xl border border-slate-200 p-6">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-[#7c1d32] bordo-accent-text">Educación</span>
-                        <h3 class="font-bold text-slate-900 text-heading mt-1">Ingeniería en Software</h3>
-                        <p class="text-sm text-slate-600 text-body mt-1">Universidad Siglo 21 · 2024 – Actualidad (~85% aprobada)</p>
+                        <span data-i18n="edu_label" class="text-xs font-semibold uppercase tracking-wider text-[#7c1d32] bordo-accent-text">Educación</span>
+                        <h3 data-i18n="edu_title" class="font-bold text-slate-900 text-heading mt-1">Ingeniería en Software</h3>
+                        <p data-i18n="edu_desc" class="text-sm text-slate-600 text-body mt-1">Universidad Siglo 21 · 2024 – Actualidad (~85% aprobada)</p>
                     </div>
                     <div class="card-surface bg-white rounded-2xl border border-slate-200 p-6">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-[#7c1d32] bordo-accent-text">Voluntariado</span>
+                        <span data-i18n="vol_label" class="text-xs font-semibold uppercase tracking-wider text-[#7c1d32] bordo-accent-text">Voluntariado</span>
                         <h3 class="font-bold text-slate-900 text-heading mt-1">Scouts Argentina</h3>
-                        <p class="text-sm text-slate-600 text-body mt-1">2013 – 2019 · Proyectos comunitarios, liderazgo y trabajo en equipo.</p>
+                        <p data-i18n="vol_desc" class="text-sm text-slate-600 text-body mt-1">2013 – 2019 · Proyectos comunitarios, liderazgo y trabajo en equipo.</p>
                     </div>
                 </div>
             </div>
@@ -220,10 +223,10 @@
 
         <!-- Stack Técnico -->
         <section id="stack" class="py-12 border-t border-slate-200 border-subtle">
-            <h2 class="text-2xl font-bold text-slate-900 text-heading mb-6">Stack Técnico</h2>
+            <h2 data-i18n="stack_title" class="text-2xl font-bold text-slate-900 text-heading mb-6">Stack Técnico</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="card-surface bg-white rounded-xl border border-slate-200 p-4">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-[#7c1d32] bordo-accent-text mb-2">Lenguajes</h3>
+                    <h3 data-i18n="stack_lang" class="text-xs font-bold uppercase tracking-wider text-[#7c1d32] bordo-accent-text mb-2">Lenguajes</h3>
                     <p class="text-sm text-slate-700 text-body">Python, JavaScript (ES6+), TypeScript, SQL, HTML5, CSS3</p>
                 </div>
                 <div class="card-surface bg-white rounded-xl border border-slate-200 p-4">
@@ -231,11 +234,11 @@
                     <p class="text-sm text-slate-700 text-body">React, Tailwind CSS, Tauri 2, Chart.js, ExcelJS, ARIA</p>
                 </div>
                 <div class="card-surface bg-white rounded-xl border border-slate-200 p-4">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-[#7c1d32] bordo-accent-text mb-2">Backend &amp; Datos</h3>
+                    <h3 data-i18n="stack_back" class="text-xs font-bold uppercase tracking-wider text-[#7c1d32] bordo-accent-text mb-2">Backend &amp; Datos</h3>
                     <p class="text-sm text-slate-700 text-body">SQLite, PostgreSQL, Supabase, Slack Bolt, APScheduler</p>
                 </div>
                 <div class="card-surface bg-white rounded-xl border border-slate-200 p-4">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-[#7c1d32] bordo-accent-text mb-2">Calidad &amp; Flujo</h3>
+                    <h3 data-i18n="stack_qa" class="text-xs font-bold uppercase tracking-wider text-[#7c1d32] bordo-accent-text mb-2">Calidad &amp; Flujo</h3>
                     <p class="text-sm text-slate-700 text-body">Git, GitHub, GitHub Actions (CI), pytest, Node.js Test Runner</p>
                 </div>
             </div>
@@ -244,15 +247,15 @@
         <!-- Contacto -->
         <section id="contacto" class="py-12 border-t border-slate-200 border-subtle mb-8">
             <div class="card-surface bg-white rounded-2xl border border-slate-200 p-8 text-center">
-                <h2 class="text-2xl font-bold text-slate-900 text-heading">¿Hablamos?</h2>
-                <p class="text-sm text-slate-600 text-body mt-2 max-w-md mx-auto">
+                <h2 data-i18n="contact_title" class="text-2xl font-bold text-slate-900 text-heading">¿Hablamos?</h2>
+                <p data-i18n="contact_sub" class="text-sm text-slate-600 text-body mt-2 max-w-md mx-auto">
                     Estoy abierta a oportunidades Trainee / Junior y proyectos desafiantes donde seguir aportando y aprendiendo.
                 </p>
                 <div class="mt-6 flex flex-wrap justify-center gap-3">
                     <a href="mailto:rocio.aylen.sole@gmail.com" class="px-5 py-2.5 rounded-xl bg-[#7c1d32] hover:bg-[#611526] text-white text-sm font-semibold transition">
                         rocio.aylen.sole@gmail.com
                     </a>
-                    <button onclick="copiarEmail()" class="btn-secondary px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-sm font-semibold transition">
+                    <button onclick="copiarEmail()" data-i18n="copy_btn" class="btn-secondary px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-sm font-semibold transition">
                         Copiar email
                     </button>
                 </div>
@@ -261,11 +264,130 @@
 
     </main>
 
-    <footer class="border-t border-slate-200 border-subtle py-6 text-center text-xs text-slate-400">
+    <footer data-i18n="footer_text" class="border-t border-slate-200 border-subtle py-6 text-center text-xs text-slate-400">
         © 2026 Rocio Solé · Hecho con HTML &amp; Tailwind CSS
     </footer>
 
     <script>
+        const TRANSLATIONS = {
+            es: {
+                doc_title: 'Rocio Solé — Ingeniería en Software | Portfolio',
+                nav_projects: 'Proyectos',
+                nav_experience: 'Experiencia',
+                nav_stack: 'Stack',
+                nav_contact: 'Contacto',
+                hero_badge: 'Ingeniería en Software · Córdoba, Argentina',
+                hero_title: 'Hola, soy <span class="text-[#7c1d32] bordo-accent-text">Rocio Solé</span>.',
+                hero_bio: 'Estudiante de cuarto año de Ingeniería en Software con experiencia en soporte técnico, desarrollo frontend y automatización con Python. Desarrollé funcionalidades de un sistema interno de remitos IT y proyectos propios con testing automatizado e integración continua (CI). Soy organizada, responsable y con fuertes habilidades de trabajo en equipo y liderazgo.',
+                cta_projects: 'Ver proyectos',
+                cta_contact: 'Contactarme',
+                projects_title: 'Proyectos Destacados',
+                projects_sub: 'Código real, demos en vivo y testing automatizado',
+                p1_desc: 'Bot de Slack en Socket Mode para gestionar entregas de la facultad (<code class="font-mono-code text-xs">/recordatorio</code>, <code class="font-mono-code text-xs">/entregas</code>, <code class="font-mono-code text-xs">/completar</code>) con persistencia en SQLite, avisos automáticos 24 h antes por DM y CI en GitHub Actions.',
+                p1_link: 'Ver repositorio →',
+                p2_title: 'Plan de Estudios & Simulador',
+                p2_desc: 'Aplicación web interactiva para gestionar cualquier carrera universitaria con personalización libre de colores, modo oscuro, gráficos dinámicos, exportación real a Excel (.xlsx) y simulador del bot de Slack.',
+                p2_demo: 'Abrir demo →',
+                p2_code: 'Código',
+                p3_badge: 'En desarrollo',
+                p3_desc: 'Plataforma web que conecta estudiantes universitarios con empresas para gestionar pasantías: perfiles con carga de CV en PDF, postulaciones en tiempo real, mensajería interna y suscripciones con Mercado Pago.',
+                p3_footer: 'Proyecto colaborativo en curso',
+                exp_title: 'Experiencia & Formación',
+                exp1_role: 'Pasante de Soporte Técnico y Desarrollo Frontend — Universidad Siglo 21',
+                exp1_badge: 'Actualidad',
+                exp1_b1: 'Diagnóstico y resolución de incidencias IT para usuarios de la institución.',
+                exp1_b2: 'Desarrollo frontend en <strong>AppNotas (Sistema de Remitos IT)</strong> con HTML5, CSS3, JavaScript (ES Modules) y Tauri 2: plantilla institucional PDF con QR, editor versionado de plantillas, filtros avanzados, sincronización GLPI, accesibilidad ARIA y 173 tests automatizados en Node.js.',
+                exp2_role: 'Asistente de Planificación y Desarrollo — Turismo Internacional',
+                exp2_date: 'Sep 2024 – Dic 2024',
+                exp2_desc: 'Planificación de feria institucional y colaboración en el diseño y desarrollo del sitio web de ventas para programas Work & Travel, Training e Internships.',
+                edu_label: 'Educación',
+                edu_title: 'Ingeniería en Software',
+                edu_desc: 'Universidad Siglo 21 · 2024 – Actualidad (~85% aprobada)',
+                vol_label: 'Voluntariado',
+                vol_desc: '2013 – 2019 · Proyectos comunitarios, liderazgo y trabajo en equipo.',
+                stack_title: 'Stack Técnico',
+                stack_lang: 'Lenguajes',
+                stack_back: 'Backend & Datos',
+                stack_qa: 'Calidad & Flujo',
+                contact_title: '¿Hablamos?',
+                contact_sub: 'Estoy abierta a oportunidades Trainee / Junior y proyectos desafiantes donde seguir aportando y aprendiendo.',
+                copy_btn: 'Copiar email',
+                copy_toast: 'Email copiado al portapapeles',
+                footer_text: '© 2026 Rocio Solé · Hecho con HTML & Tailwind CSS'
+            },
+            en: {
+                doc_title: 'Rocio Solé — Software Engineering | Portfolio',
+                nav_projects: 'Projects',
+                nav_experience: 'Experience',
+                nav_stack: 'Stack',
+                nav_contact: 'Contact',
+                hero_badge: 'Software Engineering · Córdoba, Argentina',
+                hero_title: 'Hi, I\'m <span class="text-[#7c1d32] bordo-accent-text">Rocio Solé</span>.',
+                hero_bio: 'Fourth-year Software Engineering student with experience in IT support, frontend development, and Python automation. I built features for an internal IT delivery-note system as well as personal projects with automated testing and continuous integration (CI). Organized, reliable, and experienced in teamwork and leadership.',
+                cta_projects: 'View projects',
+                cta_contact: 'Get in touch',
+                projects_title: 'Featured Projects',
+                projects_sub: 'Real code, live demos, and automated testing',
+                p1_desc: 'Socket Mode Slack bot to manage university deadlines (<code class="font-mono-code text-xs">/recordatorio</code>, <code class="font-mono-code text-xs">/entregas</code>, <code class="font-mono-code text-xs">/completar</code>) with SQLite persistence, automated 24h DM reminders, and GitHub Actions CI.',
+                p1_link: 'View repository →',
+                p2_title: 'Curriculum Tracker & Simulator',
+                p2_desc: 'Interactive web app to track any university degree with custom color themes, dark mode, dynamic charts, real Excel (.xlsx) export, and a Slack bot command simulator.',
+                p2_demo: 'Live demo →',
+                p2_code: 'Code',
+                p3_badge: 'In progress',
+                p3_desc: 'Full-stack web platform connecting university students and companies to manage internships: PDF resume profiles, real-time applications, internal messaging, and Mercado Pago subscriptions.',
+                p3_footer: 'Collaborative project in progress',
+                exp_title: 'Experience & Education',
+                exp1_role: 'IT Support & Frontend Development Intern — Universidad Siglo 21',
+                exp1_badge: 'Present',
+                exp1_b1: 'Technical support, troubleshooting, and IT incident resolution for university users.',
+                exp1_b2: 'Frontend development on <strong>AppNotas (IT Delivery-Note System)</strong> using HTML5, CSS3, JavaScript (ES Modules), and Tauri 2: institutional PDF template with QR code, versioned template editor, advanced filters, GLPI sync, ARIA accessibility, and 173 automated Node.js tests.',
+                exp2_role: 'Planning & Development Assistant — Turismo Internacional',
+                exp2_date: 'Sep 2024 – Dec 2024',
+                exp2_desc: 'Institutional fair planning and collaboration on the design and development of the sales website for Work & Travel, Training, and Internship programs.',
+                edu_label: 'Education',
+                edu_title: 'Software Engineering',
+                edu_desc: 'Universidad Siglo 21 · 2024 – Present (~85% completed)',
+                vol_label: 'Volunteering',
+                vol_desc: '2013 – 2019 · Community projects, leadership, and teamwork.',
+                stack_title: 'Tech Stack',
+                stack_lang: 'Languages',
+                stack_back: 'Backend & Data',
+                stack_qa: 'Quality & Workflow',
+                contact_title: 'Let\'s connect',
+                contact_sub: 'Open to Trainee / Junior opportunities and challenging projects where I can keep contributing and learning.',
+                copy_btn: 'Copy email',
+                copy_toast: 'Email copied to clipboard',
+                footer_text: '© 2026 Rocio Solé · Built with HTML & Tailwind CSS'
+            }
+        };
+
+        let currentLang = localStorage.getItem('portfolio_lang') || 'es';
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            const dict = TRANSLATIONS[lang] || TRANSLATIONS.es;
+            document.documentElement.lang = lang;
+            document.title = dict.doc_title;
+            document.getElementById('btn-lang').textContent = lang === 'es' ? 'EN' : 'ES';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (dict[key] !== undefined) el.innerHTML = dict[key];
+            });
+        }
+
+        function toggleLang() {
+            const next = currentLang === 'es' ? 'en' : 'es';
+            localStorage.setItem('portfolio_lang', next);
+            applyLanguage(next);
+        }
+
         function aplicarDark(isDark) {
             document.documentElement.classList.toggle('dark', isDark);
             document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
@@ -279,8 +401,9 @@
 
         function copiarEmail() {
             navigator.clipboard.writeText('rocio.aylen.sole@gmail.com');
+            const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.es;
             const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = 'Email copiado al portapapeles';
+            document.getElementById('toast-msg').textContent = dict.copy_toast;
             toast.classList.remove('hidden');
             setTimeout(() => toast.classList.remove('translate-y-2', 'opacity-0'), 10);
             setTimeout(() => {
@@ -289,9 +412,8 @@
             }, 2500);
         }
 
-        const savedDark = localStorage.getItem('portfolio_dark') === '1';
-        aplicarDark(savedDark);
+        applyLanguage(currentLang);
+        aplicarDark(localStorage.getItem('portfolio_dark') === '1');
     </script>
 </body>
 </html>
-
