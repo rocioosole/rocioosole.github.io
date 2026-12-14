@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rocio Solé — Ingeniería en Software | Portfolio</title>
+    <meta name="description" content="Portfolio de Rocio Solé, estudiante avanzada de Ingeniería en Software. Proyectos en Python, React, TypeScript, SQL y desarrollo web.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Modo oscuro limpio */
+        html.dark body { background-color: #0b1120; color: #e2e8f0; }
+        html.dark header { background-color: rgba(11, 17, 32, 0.85) !important; border-color: #1e293b !important; }
+        html.dark .card-surface { background-color: #111827 !important; border-color: #1f2937 !important; }
+        html.dark .soft-surface { background-color: #1e293b !important; color: #cbd5e1 !important; }
+        html.dark .text-heading { color: #f8fafc !important; }
+        html.dark .text-body { color: #94a3b8 !important; }
+        html.dark .border-subtle { border-color: #1e293b !important; }
+        html.dark .btn-secondary { background-color: #1e293b !important; color: #f1f5f9 !important; border-color: #334155 !important; }
+        html.dark .btn-secondary:hover { background-color: #334155 !important; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-violet-200 selection:text-violet-900">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#inicio" class="font-bold text-slate-900 text-heading tracking-tight flex items-center gap-2">
+                <span class="w-8 h-8 rounded-lg bg-violet-600 text-white flex items-center justify-center text-sm font-extrabold">RS</span>
+                <span>Rocio Solé</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 text-body">
+                <a href="#proyectos" class="hover:text-violet-600 transition">Proyectos</a>
+                <a href="#experiencia" class="hover:text-violet-600 transition">Experiencia</a>
+                <a href="#stack" class="hover:text-violet-600 transition">Stack</a>
+                <a href="#contacto" class="hover:text-violet-600 transition">Contacto</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button onclick="toggleDarkMode()" id="btn-theme" class="btn-secondary px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:bg-slate-100 transition" title="Cambiar tema">
+                    <span id="theme-icon">🌙</span>
+                </button>
+                <a href="https://github.com/rocioosole" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+        <div class="bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="toast-msg">Copiado</span>
+        </div>
+    </div>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6">
+
+        <!-- Hero -->
+        <section id="inicio" class="py-16 sm:py-24">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-semibold mb-6">
+                <span class="w-2 h-2 rounded-full bg-violet-600 animate-pulse"></span>
+                Ingeniería en Software · Córdoba, Argentina
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 text-heading tracking-tight leading-tight">
+                Hola, soy <span class="text-violet-600">Rocio Solé</span>.
+            </h1>
+
+            <p class="mt-5 text-base sm:text-lg text-slate-600 text-body max-w-2xl leading-relaxed">
+                Estudiante avanzada de Ingeniería en Software (~85% de la carrera aprobada) y pasante de Soporte Técnico &amp; Desarrollo Frontend. Construyo aplicaciones web, automatizaciones en Python y herramientas prácticas enfocadas en calidad, testing y buena experiencia de usuario.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+                <a href="#proyectos" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-semibold shadow-sm transition">
+                    Ver proyectos
+                </a>
+                <a href="#contacto" class="btn-secondary px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-sm font-semibold transition">
+                    Contactarme
+                </a>
+            </div>
+        </section>
+
+        <!-- Proyectos Destacados -->
+        <section id="proyectos" class="py-12 border-t border-slate-200 border-subtle">
+            <div class="flex items-end justify-between mb-8">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 text-heading">Proyectos Destacados</h2>
+                    <p class="text-sm text-slate-500 text-body mt-1">Código real, demos en vivo y testing automatizado</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Proyecto 1: Slack Bot -->
+                <article class="card-surface bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between hover:border-violet-400 transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Backend &amp; CI</span>
+                            <span class="font-mono-code text-[11px] text-slate-400">21 tests passing</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 text-heading">Slack Agenda Bot</h3>
+                        <p class="mt-2 text-sm text-slate-600 text-body leading-relaxed">
+                            Bot de Slack en Socket Mode para gestionar entregas de la facultad (<code class="font-mono-code text-xs">/recordatorio</code>, <code class="font-mono-code text-xs">/entregas</code>, <code class="font-mono-code text-xs">/completar</code>) con persistencia en SQLite, avisos automáticos 24 h antes por DM y CI en GitHub Actions.
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-1.5">
+                            <span class="soft-surface px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Python</span>
+                            <span class="soft-surface px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Slack Bolt</span>
+                            <span class="soft-surface px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">SQLite</span>
+                            <span class="soft-surface px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">APScheduler</span>
+                            <span class="soft-surface px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">pytest</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 border-subtle flex items-center gap-4 text-xs font-semibold">
+                        <a href="https://github.com/rocioosole/Slack-agenda-bot" target="_blank" rel="noopener noreferrer" class="text-violet-600 hover:underline">Ver repositorio →</a>
+                    </div>
+                </article>
+
+                <!-- Proyecto 2: Plan de Estudios Web -->
+                <article class="card-surface bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between hover:border-violet-400 transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800">Web App</span>
+                            <span class="font-mono-code text-[11px] text-slate-400">GitHub Pages</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 text-heading">Plan de Estudios &amp; Simulador</h3>
+                        <p class="mt-2 text-sm text-slate-600 text-body leading-relaxed">
+                            Aplicación web interactiva para gestionar cualquier carrera universitaria con personalización libre de colores, modo oscuro, gráficos dinámicos, exportación real a Excel (.xlsx) y simulador del bot de Slack.
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-1.5">
+                            <span class="soft-surface px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">HTML5</span>
+                            <span class="soft-surface px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">JavaScript</span>
+                            <span class="soft-surface px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Tailwind CSS</span>
+                            <span class="soft-surface px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Chart.js</span>
+                            <span class="soft-surface px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">ExcelJS</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 border-subtle flex items-center gap-4 text-xs font-semibold">
+                        <a href="https://rocioosole.github.io/Plan-de-estudio-web/" target="_blank" rel="noopener noreferrer" class="text-violet-600 hover:underline">Abrir demo →</a>
+                        <a href="https://github.com/rocioosole/Plan-de-estudio-web" target="_blank" rel="noopener noreferrer" class="text-slate-500 text-body hover:underline">Código</a>
+                    </div>
+                </article>
+
+                <!-- Proyecto 3: Pasantix -->
+                <article class="card-surface bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between hover:border-violet-400 transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">En desarrollo</span>
+                            <span class="font-mono-code text-[11px] text-slate-400">Full-Stack</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 text-heading">Pasantix</h3>
+                        <p class="mt-2 text-sm text-slate-600 text-body leading-relaxed">
+                            Plataforma web que conecta estudiantes universitarios con empresas para gestionar pasantías: perfiles con carga de CV en PDF, postulaciones en tiempo real, mensajería interna y suscripciones con Mercado Pago.
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-1.5">
+                            <span class="soft-surface px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">React</span>
+                            <span class="soft-surface px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">TypeScript</span>
+                            <span class="soft-surface px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">PostgreSQL</span>
+                            <span class="soft-surface px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Supabase</span>
+                            <span class="soft-surface px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">Mercado Pago</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 border-subtle flex items-center gap-4 text-xs font-medium text-slate-400">
+                        <span>Proyecto colaborativo en curso</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Experiencia y Formación -->
+        <section id="experiencia" class="py-12 border-t border-slate-200 border-subtle">
+            <h2 class="text-2xl font-bold text-slate-900 text-heading mb-8">Experiencia &amp; Formación</h2>
+
+            <div class="space-y-6">
+                <div class="card-surface bg-white rounded-2xl border border-slate-200 p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-slate-900 text-heading">Pasante de Soporte Técnico y Desarrollo Frontend — Universidad Siglo 21</h3>
+                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800">Actualidad</span>
+                    </div>
+                    <ul class="mt-3 space-y-2 text-sm text-slate-600 text-body list-disc list-inside">
+                        <li>Diagnóstico y resolución de incidencias IT para usuarios de la institución.</li>
+                        <li>Desarrollo frontend en <strong>AppNotas (Sistema de Remitos IT)</strong> con HTML5, CSS3, JavaScript (ES Modules) y Tauri 2: plantilla institucional PDF con QR, editor versionado de plantillas, filtros avanzados, sincronización GLPI, accesibilidad ARIA y 173 tests automatizados en Node.js.</li>
+                    </ul>
+                </div>
+
+                <div class="card-surface bg-white rounded-2xl border border-slate-200 p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-slate-900 text-heading">Asistente de Planificación y Desarrollo — Turismo Internacional</h3>
+                        <span class="text-xs font-medium text-slate-500 text-body">Sep 2024 – Dic 2024</span>
+                    </div>
+                    <p class="mt-2 text-sm text-slate-600 text-body">
+                        Planificación de feria institucional y colaboración en el diseño y desarrollo del sitio web de ventas para programas Work &amp; Travel, Training e Internships.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="card-surface bg-white rounded-2xl border border-slate-200 p-6">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-violet-600">Educación</span>
+                        <h3 class="font-bold text-slate-900 text-heading mt-1">Ingeniería en Software</h3>
+                        <p class="text-sm text-slate-600 text-body mt-1">Universidad Siglo 21 · 2024 – Actualidad (~85% aprobada)</p>
+                    </div>
+                    <div class="card-surface bg-white rounded-2xl border border-slate-200 p-6">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-violet-600">Voluntariado</span>
+                        <h3 class="font-bold text-slate-900 text-heading mt-1">Scouts Argentina</h3>
+                        <p class="text-sm text-slate-600 text-body mt-1">2013 – 2019 · Proyectos comunitarios, liderazgo y trabajo en equipo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stack Técnico -->
+        <section id="stack" class="py-12 border-t border-slate-200 border-subtle">
+            <h2 class="text-2xl font-bold text-slate-900 text-heading mb-6">Stack Técnico</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="card-surface bg-white rounded-xl border border-slate-200 p-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-violet-600 mb-2">Lenguajes</h3>
+                    <p class="text-sm text-slate-700 text-body">Python, JavaScript (ES6+), TypeScript, SQL, HTML5, CSS3</p>
+                </div>
+                <div class="card-surface bg-white rounded-xl border border-slate-200 p-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-violet-600 mb-2">Frontend</h3>
+                    <p class="text-sm text-slate-700 text-body">React, Tailwind CSS, Tauri 2, Chart.js, ExcelJS, ARIA</p>
+                </div>
+                <div class="card-surface bg-white rounded-xl border border-slate-200 p-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-violet-600 mb-2">Backend &amp; Datos</h3>
+                    <p class="text-sm text-slate-700 text-body">SQLite, PostgreSQL, Supabase, Slack Bolt, APScheduler</p>
+                </div>
+                <div class="card-surface bg-white rounded-xl border border-slate-200 p-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-violet-600 mb-2">Calidad &amp; Flujo</h3>
+                    <p class="text-sm text-slate-700 text-body">Git, GitHub, GitHub Actions (CI), pytest, Node.js Test Runner</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section id="contacto" class="py-12 border-t border-slate-200 border-subtle mb-8">
+            <div class="card-surface bg-white rounded-2xl border border-slate-200 p-8 text-center">
+                <h2 class="text-2xl font-bold text-slate-900 text-heading">¿Hablamos?</h2>
+                <p class="text-sm text-slate-600 text-body mt-2 max-w-md mx-auto">
+                    Estoy abierta a oportunidades Trainee / Junior y proyectos desafiantes donde seguir aportando y aprendiendo.
+                </p>
+                <div class="mt-6 flex flex-wrap justify-center gap-3">
+                    <a href="mailto:rocio.aylen.sole@gmail.com" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-semibold transition">
+                        rocio.aylen.sole@gmail.com
+                    </a>
+                    <button onclick="copiarEmail()" class="btn-secondary px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-sm font-semibold transition">
+                        Copiar email
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-200 border-subtle py-6 text-center text-xs text-slate-400">
+        © 2026 Rocio Solé · Hecho con HTML &amp; Tailwind CSS
+    </footer>
+
+    <script>
+        function aplicarDark(isDark) {
+            document.documentElement.classList.toggle('dark', isDark);
+            document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+        }
+
+        function toggleDarkMode() {
+            const next = !document.documentElement.classList.contains('dark');
+            localStorage.setItem('portfolio_dark', next ? '1' : '0');
+            aplicarDark(next);
+        }
+
+        function copiarEmail() {
+            navigator.clipboard.writeText('rocio.aylen.sole@gmail.com');
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = 'Email copiado al portapapeles';
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.remove('translate-y-2', 'opacity-0'), 10);
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 2500);
+        }
+
+        const savedDark = localStorage.getItem('portfolio_dark') === '1';
+        aplicarDark(savedDark);
+    </script>
+</body>
+</html>
