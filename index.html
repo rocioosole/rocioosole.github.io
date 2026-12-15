@@ -46,9 +46,11 @@
             </nav>
 
             <div class="flex items-center gap-2">
-                <button onclick="toggleLang()" id="btn-lang" class="btn-secondary px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:bg-slate-100 transition" title="Switch language">
-                    EN
-                </button>
+                <div class="btn-secondary inline-flex items-center rounded-lg border border-slate-200 bg-white p-0.5 text-[11px] font-bold" role="group" aria-label="Idioma">
+                    <button onclick="setLang('es')" id="lang-es" class="lang-btn px-2 py-1 rounded-md transition">ES</button>
+                    <button onclick="setLang('en')" id="lang-en" class="lang-btn px-2 py-1 rounded-md transition">EN</button>
+                    <button onclick="setLang('de')" id="lang-de" class="lang-btn px-2 py-1 rounded-md transition">DE</button>
+                </div>
                 <button onclick="toggleDarkMode()" id="btn-theme" class="btn-secondary px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:bg-slate-100 transition" title="Cambiar tema">
                     <span id="theme-icon">🌙</span>
                 </button>
@@ -478,17 +480,84 @@
                 copy_btn: 'Copy email',
                 copy_toast: 'Email copied to clipboard',
                 footer_text: '© 2026 Rocio Solé · Built with HTML & Tailwind CSS'
+            },
+            de: {
+                doc_title: 'Rocio Solé — Software Engineering | Portfolio',
+                nav_projects: 'Projekte',
+                nav_experience: 'Erfahrung',
+                nav_stack: 'Stack',
+                nav_contact: 'Kontakt',
+                hero_badge: 'Software Engineering · Córdoba, Argentinien',
+                hero_title: 'Hallo, ich bin <span class="text-[#7c1d32] bordo-accent-text">Rocio Solé</span>.',
+                hero_bio: 'Studentin im vierten Jahr des Software Engineering mit Erfahrung im IT-Support, Frontend-Entwicklung und Python-Automatisierung. Ich habe Funktionen für ein internes IT-Lieferscheinsystem sowie eigene Projekte mit automatisierten Tests und Continuous Integration (CI) entwickelt. Organisiert, zuverlässig und erfahren in Teamarbeit und Führung.',
+                cta_projects: 'Projekte ansehen',
+                cta_cv: 'Lebenslauf (PDF)',
+                cv_es: 'Lebenslauf auf Spanisch (PDF)',
+                cv_en: 'Lebenslauf auf Englisch (PDF)',
+                cta_contact: 'Kontakt',
+                projects_title: 'Ausgewählte Projekte',
+                projects_sub: 'Echter Code, Live-Demos und automatisierte Tests',
+                p1_desc: 'Socket-Mode-Slack-Bot zur Verwaltung von Uni-Abgaben (<code class="font-mono-code text-xs">/recordatorio</code>, <code class="font-mono-code text-xs">/entregas</code>, <code class="font-mono-code text-xs">/completar</code>) mit SQLite-Persistenz, automatischen 24h-DM-Erinnerungen und GitHub Actions CI.',
+                p1_link: 'Repository ansehen →',
+                p2_title: 'Studienplan-Tracker & Simulator',
+                p2_desc: 'Interaktive Web-App zur Verfolgung jedes Studiengangs mit freien Farbthemen, Dark Mode, dynamischen Diagrammen, echtem Excel-Export (.xlsx) und Slack-Bot-Befehlssimulator.',
+                p2_demo: 'Live-Demo →',
+                p2_code: 'Code',
+                p3_badge: 'In Entwicklung',
+                p3_desc: 'Full-Stack-Webplattform, die Studierende und Unternehmen für Praktika verbindet: PDF-Lebenslaufprofile, Echtzeit-Bewerbungen, interner Chat und Mercado-Pago-Abonnements.',
+                p3_footer: 'Kollaboratives Projekt in Arbeit',
+                p4_title: 'Cuentas Claras — Ausgaben-Teiler',
+                p4_desc: 'Web-App zum Aufteilen von Gruppenausgaben mit einem Greedy-Algorithmus zur Schuldenvereinfachung (minimale Überweisungen), individueller Auswahl und WhatsApp-Export.',
+                p5_title: 'JobTracker — Bewerbungs-Tracker',
+                p5_desc: 'Dashboard mit fester Seitenleiste zur Organisation von Bewerbungen, Antwortraten, automatischen Follow-up-Hinweisen (+7 Tage), CSV-Export und Chart.js-Statistiken.',
+                p6_badge: 'Web-Spiel',
+                p6_title: 'Galgenmännchen Interaktiv',
+                p6_desc: 'Klassisches Galgenmännchen-Spiel mit animierter 3D-SVG-Figur, 8 Kategorien, Hinweissystem, physischer & Bildschirmtastatur und Siegesserie im LocalStorage.',
+                exp_title: 'Erfahrung & Ausbildung',
+                exp1_role: 'IT-Support-Praktikantin — Universidad Siglo 21',
+                exp1_badge: 'Aktuell',
+                exp1_b1: 'Technischer Support, Fehleranalyse und Lösung von IT-Vorfällen für Hochschulnutzer.',
+                exp1_b2: 'Frontend-Entwicklung an <strong>AppNotas (IT-Lieferscheinsystem)</strong> mit HTML5, CSS3, JavaScript und Tauri 2: druckbare PDF-Vorlage mit QR-Code, Vorlagen-Editor, Suchfilter, Barrierefreiheit und automatisierte Node.js-Tests.',
+                exp2_role: 'Assistentin für Planung & Entwicklung — Turismo Internacional',
+                exp2_date: 'Sep 2024 – Dez 2024',
+                exp2_desc: 'Planung einer Hochschulmesse und Mitarbeit bei Design und Entwicklung der Verkaufswebsite für Work & Travel-, Training- und Internship-Programme.',
+                edu_label: 'Ausbildung',
+                edu_title: 'Software Engineering',
+                edu_desc: 'Universidad Siglo 21 · 2024 – Aktuell',
+                lang_label: 'Sprachen',
+                lang_title: 'Spanisch & Englisch',
+                lang_desc: 'Spanisch Muttersprache · Englisch B1/B2 (technisches Lesen & Kommunikation).',
+                vol_label: 'Ehrenamt',
+                vol_desc: '2013 – 2019 · Gemeinschaftsprojekte, Führung und Teamarbeit.',
+                stack_title: 'Tech Stack',
+                stack_lang: 'Sprachen',
+                stack_back: 'Backend & Daten',
+                stack_qa: 'Qualität & Workflow',
+                contact_title: 'Kontakt aufnehmen',
+                contact_sub: 'Offen für Trainee- / Junior-Positionen und spannende Projekte, bei denen ich mitwirken und weiter lernen kann.',
+                copy_btn: 'E-Mail kopieren',
+                copy_toast: 'E-Mail in die Zwischenablage kopiert',
+                footer_text: '© 2026 Rocio Solé · Erstellt mit HTML & Tailwind CSS'
             }
         };
 
         let currentLang = localStorage.getItem('portfolio_lang') || 'es';
 
         function applyLanguage(lang) {
-            currentLang = lang;
-            const dict = TRANSLATIONS[lang] || TRANSLATIONS.es;
-            document.documentElement.lang = lang;
+            currentLang = TRANSLATIONS[lang] ? lang : 'es';
+            const dict = TRANSLATIONS[currentLang];
+            document.documentElement.lang = currentLang;
             document.title = dict.doc_title;
-            document.getElementById('btn-lang').textContent = lang === 'es' ? 'EN' : 'ES';
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('bg-[#7c1d32]', 'text-white');
+                btn.classList.add('text-slate-600', 'text-muted');
+            });
+            const activeBtn = document.getElementById('lang-' + currentLang);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'text-muted');
+                activeBtn.classList.add('bg-[#7c1d32]', 'text-white');
+            }
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
@@ -501,10 +570,9 @@
             });
         }
 
-        function toggleLang() {
-            const next = currentLang === 'es' ? 'en' : 'es';
-            localStorage.setItem('portfolio_lang', next);
-            applyLanguage(next);
+        function setLang(lang) {
+            localStorage.setItem('portfolio_lang', lang);
+            applyLanguage(lang);
         }
 
         function toggleCvMenu() {
