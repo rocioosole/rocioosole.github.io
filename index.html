@@ -77,9 +77,15 @@
             html.dark #custom-cursor-ring { border-color: rgba(253, 164, 175, 0.6); }
             #custom-cursor-ring.cursor-hover { width: 40px; height: 40px; }
         }
+        #scroll-progress {
+            position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+            background: linear-gradient(90deg, #7c1d32, #fb7185);
+            z-index: 60; pointer-events: none; transition: width 0.08s linear;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-rose-200 selection:text-rose-950">
+    <div id="scroll-progress"></div>
     <div id="custom-cursor-dot" class="hidden md:block"></div>
     <div id="custom-cursor-ring" class="hidden md:block"></div>
 
@@ -750,6 +756,14 @@
         applyLanguage(currentLang);
         aplicarDark(localStorage.getItem('portfolio_dark') === '1');
         runTyping();
+
+        window.addEventListener('scroll', () => {
+            const bar = document.getElementById('scroll-progress');
+            if (!bar) return;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+            bar.style.width = `${pct}%`;
+        }, { passive: true });
     </script>
 </body>
 </html>
