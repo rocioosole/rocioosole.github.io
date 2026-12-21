@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rocio Solé — Ingeniería en Software | Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c1d32'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-weight='800' font-size='28'%3ERS%3C/text%3E%3C/svg%3E">
     <meta name="description" content="Portfolio de Rocio Solé, estudiante avanzada de Ingeniería en Software. Proyectos en Python, React, TypeScript, SQL y desarrollo web.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -760,11 +761,21 @@
 
         window.addEventListener('scroll', () => {
             const bar = document.getElementById('scroll-progress');
-            if (!bar) return;
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-            bar.style.width = `${pct}%`;
+            if (bar) {
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+                bar.style.width = `${pct}%`;
+            }
+            const topBtn = document.getElementById('btn-back-top');
+            if (topBtn) {
+                topBtn.classList.toggle('hidden', window.scrollY < 260);
+            }
         }, { passive: true });
     </script>
+
+    <!-- Botón flotante para volver arriba -->
+    <button id="btn-back-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="hidden fixed bottom-5 right-5 z-40 w-10 h-10 rounded-full bg-[#7c1d32] hover:bg-[#611526] text-white shadow-lg flex items-center justify-center font-bold text-base transition" title="Volver arriba">
+        ↑
+    </button>
 </body>
 </html>
