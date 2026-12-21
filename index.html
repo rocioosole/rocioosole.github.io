@@ -58,9 +58,30 @@
         .typing-cursor {
             animation: blinkCursor 0.9s infinite;
         }
+        /* Puntero personalizado bordó (solo en compu/mouse) */
+        @media (pointer: fine) {
+            body.custom-cursor-on, body.custom-cursor-on * { cursor: none !important; }
+            #custom-cursor-dot {
+                position: fixed; top: 0; left: 0; width: 9px; height: 9px;
+                border-radius: 9999px; background-color: #7c1d32;
+                pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+                transition: transform 0.12s ease, background-color 0.2s ease;
+            }
+            #custom-cursor-ring {
+                position: fixed; top: 0; left: 0; width: 28px; height: 28px;
+                border-radius: 9999px; border: 1.5px solid rgba(124, 29, 50, 0.55);
+                pointer-events: none; z-index: 9998; transform: translate(-50%, -50%);
+                transition: width 0.18s ease, height 0.18s ease, border-color 0.2s ease;
+            }
+            html.dark #custom-cursor-dot { background-color: #fda4af; }
+            html.dark #custom-cursor-ring { border-color: rgba(253, 164, 175, 0.6); }
+            #custom-cursor-ring.cursor-hover { width: 40px; height: 40px; }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-rose-200 selection:text-rose-950">
+    <div id="custom-cursor-dot" class="hidden md:block"></div>
+    <div id="custom-cursor-ring" class="hidden md:block"></div>
 
     <!-- Navbar -->
     <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200">
@@ -697,6 +718,34 @@
                 card.style.setProperty('--my', `${e.clientY - rect.top}px`);
             });
         });
+
+        // Puntero bordó personalizado en desktop
+        if (window.matchMedia('(pointer: fine)').matches) {
+            const dot = document.getElementById('custom-cursor-dot');
+            const ring = document.getElementById('custom-cursor-ring');
+            let rx = 0, ry = 0, tx = 0, ty = 0;
+            document.body.classList.add('custom-cursor-on');
+
+            document.addEventListener('mousemove', (e) => {
+                tx = e.clientX;
+                ty = e.clientY;
+                dot.style.left = `${tx}px`;
+                dot.style.top = `${ty}px`;
+            });
+
+            (function animateRing() {
+                rx += (tx - rx) * 0.22;
+                ry += (ty - ry) * 0.22;
+                ring.style.left = `${rx}px`;
+                ring.style.top = `${ry}px`;
+                requestAnimationFrame(animateRing);
+            })();
+
+            document.querySelectorAll('a, button').forEach(el => {
+                el.addEventListener('mouseenter', () => ring.classList.add('cursor-hover'));
+                el.addEventListener('mouseleave', () => ring.classList.remove('cursor-hover'));
+            });
+        }
 
         applyLanguage(currentLang);
         aplicarDark(localStorage.getItem('portfolio_dark') === '1');
